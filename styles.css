@@ -1,8 +1,5 @@
 :root {
-  --bg-gradient-start: #eef2ff;
-  --bg-gradient-mid: #f8fbff;
-  --bg-gradient-end: #fde2ff;
-  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-bg: rgba(255, 255, 255, 0.94);
   --section-bg: rgba(250, 250, 255, 0.82);
   --text-color: #0f172a;
   --text-secondary: #4b5563;
@@ -29,33 +26,38 @@ body {
   padding: clamp(1rem, 3vw, 3rem);
   display: flex;
   justify-content: center;
-  background: radial-gradient(circle at 10% 20%, var(--bg-gradient-start), transparent 50%),
-              radial-gradient(circle at 90% 10%, rgba(244, 114, 182, 0.35), transparent 55%),
-              linear-gradient(135deg, var(--bg-gradient-mid), var(--bg-gradient-end));
+  background: #f5f7fb;
   position: relative;
   overflow-x: hidden;
 }
 
-body::before {
-  content: '';
+.energy-landscape {
+  color: var(--accent-color);
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 0),
-                    linear-gradient(0deg, rgba(255, 255, 255, 0.08) 1px, transparent 0);
-  background-size: 60px 60px;
-  opacity: 0.25;
+  margin: 0;
   pointer-events: none;
   z-index: 0;
 }
 
+.energy-landscape canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media print {
+  .energy-landscape { display: none; }
+}
+
 .site-container {
   width: min(100%, 960px);
-  background: var(--card-bg);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.68), var(--card-bg) 24rem);
   border-radius: 28px;
   padding: clamp(1.75rem, 5vw, 3rem);
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
-  backdrop-filter: blur(12px);
   position: relative;
   z-index: 1;
 }
@@ -89,19 +91,7 @@ header {
 }
 
 .header-image {
-  position: relative;
   flex-shrink: 0;
-}
-
-.header-image::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-contrast));
-  opacity: 0.6;
-  filter: blur(25px);
-  z-index: -1;
 }
 
 .header-image img {
@@ -109,14 +99,12 @@ header {
   height: 140px;
   object-fit: cover;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
-  transition: transform var(--transition-time) ease, box-shadow var(--transition-time) ease;
+  border: 1px solid var(--border-color);
+  transition: transform var(--transition-time) ease;
 }
 
 .header-image img:hover {
   transform: scale(1.03);
-  box-shadow: 0 30px 45px rgba(15, 23, 42, 0.25);
 }
 
 h1 {

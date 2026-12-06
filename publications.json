@@ -18,7 +18,9 @@
       "selected": 1,
       "award": "",
       "links": {
-        "pdf": "https://arxiv.org/pdf/2609.38383"
+        "pdf": "https://arxiv.org/pdf/2609.38383",
+        "blogI": "https://deqiankong.github.io/writing/cognitive-maps-1-place-cells/",
+        "blogII": "https://deqiankong.github.io/writing/cognitive-maps-2-learning-from-experience/"
       }
     },
     {

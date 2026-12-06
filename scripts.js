@@ -182,25 +182,20 @@ function createPublicationElement(publication) {
     const links = document.createElement('div');
     links.className = 'pub-links';
     
-    if (publication.links.pdf) {
-      const pdfLink = document.createElement('a');
-      pdfLink.href = publication.links.pdf;
-      pdfLink.textContent = '[PDF]';
-      links.appendChild(pdfLink);
-    }
-    
-    if (publication.links.code) {
-      const codeLink = document.createElement('a');
-      codeLink.href = publication.links.code;
-      codeLink.textContent = '[Code]';
-      links.appendChild(codeLink);
-    }
-    
-    if (publication.links.project) {
-      const projectLink = document.createElement('a');
-      projectLink.href = publication.links.project;
-      projectLink.textContent = '[Project Page]';
-      links.appendChild(projectLink);
+    const linkLabels = {
+      pdf: 'PDF',
+      code: 'Code',
+      project: 'Project Page',
+      blogI: 'Blog I',
+      blogII: 'Blog II'
+    };
+    for (const [key, label] of Object.entries(linkLabels)) {
+      const url = publication.links[key];
+      if (!url) continue;
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = `[${label}]`;
+      links.appendChild(link);
     }
     
     content.appendChild(links);
