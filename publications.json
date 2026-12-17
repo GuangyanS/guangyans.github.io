@@ -24,6 +24,26 @@
       }
     },
     {
+      "title": "CUDAHercules: Benchmarking Hardware-Aware Expert-level CUDA Optimization for LLMs",
+      "authors": [
+        "Shiyang Li",
+        "Zijian Zhang",
+        "Guangyan Sun",
+        "Yuebo Luo",
+        "Winson Chen",
+        "Yanzhi Wang",
+        "Mingyi Hong",
+        "Caiwen Ding"
+      ],
+      "venue": "ICLR, 2027",
+      "thumbnail": "images/CUDAHercules/fig3.png",
+      "selected": 1,
+      "award": "",
+      "links": {
+        "pdf": "https://arxiv.org/pdf/2605.08467"
+      }
+    },
+    {
       "title": "BITE: Boosting LLM Training via Sandwich-Bite Dataflow and Dynamic Subspace Auto-Alignment",
       "authors": [
         "Ruibing Song",
