@@ -40,7 +40,8 @@
       "selected": 1,
       "award": "",
       "links": {
-        "pdf": "https://arxiv.org/pdf/2605.08467"
+        "pdf": "https://arxiv.org/pdf/2605.08467",
+        "code": "https://github.com/UMN-APEX-Lab/CUDAHercules"
       }
     },
     {
